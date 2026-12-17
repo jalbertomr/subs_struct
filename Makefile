@@ -7,7 +7,7 @@ SUBMITNAME=project5.zip
 all:$(BIN)
 
 bin/main: $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o bin/main
+	$(CC) $(CFLAGS) $(OBJS) -o $@
 
 obj/%.o:src/%.c
 	$(CC) $(CFLAGS) -c $< -o $@
