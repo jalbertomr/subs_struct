@@ -1,5 +1,8 @@
 CC=gcc
 CFLAGS=-g -Wall
+SRC=src
+OBJ=obj
+SRCS=$(wildcard $(SRC)/*c)
 OBJS=obj/allocator.o obj/memtest.o
 BIN= bin/main
 SUBMITNAME=project5.zip
@@ -14,3 +17,6 @@ obj/%.o:src/%.c
 
 clean:
 	$(RM) -r bin/* obj/*
+
+check:
+	@echo $(SRCS)
