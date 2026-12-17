@@ -1,16 +1,16 @@
 CC=gcc
 CFLAGS=-g -Wall
-OBJS=allocator.o memtest.o
-BIN= main
+OBJS=obj/allocator.o obj/memtest.o
+BIN= bin/main
 SUBMITNAME=project5.zip
 
 all:$(BIN)
 
-main: $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o main
+bin/main: $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o bin/main
 
-%.o:%.c
+obj/%.o:src/%.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	$(RM) -r main *.o
+	$(RM) -r bin/* obj/*
