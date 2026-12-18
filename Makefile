@@ -3,13 +3,13 @@ CFLAGS=-g -Wall
 SRC=src
 OBJ=obj
 SRCS=$(wildcard $(SRC)/*c)
-OBJS=obj/allocator.o obj/memtest.o
+OBJS=$(patsubst $(SRC)/%.c, $(OBJ)/%.o, $(SRCS))
 BIN= bin/main
 SUBMITNAME=project5.zip
 
 all:$(BIN)
 
-bin/main: $(OBJS)
+$(BIN): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $@
 
 obj/%.o:src/%.c
@@ -20,3 +20,4 @@ clean:
 
 check:
 	@echo $(SRCS)
+	@echo $(OBJS)
