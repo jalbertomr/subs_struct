@@ -38,9 +38,9 @@ obj/allocator.o obj/memtest.o
     └── memtest.c
 ```
 
-# USE
+# Use
 
-make               Create de project 
+make               Create de project
 make clean         Clean de project
-make relase        Create released project code optimized
+make release       Create released project code optimized
 make submit        Generate zip file of the project
