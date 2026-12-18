@@ -4,7 +4,8 @@ SRC=src
 OBJ=obj
 SRCS=$(wildcard $(SRC)/*c)
 OBJS=$(patsubst $(SRC)/%.c, $(OBJ)/%.o, $(SRCS))
-BIN= bin/main
+BINDIR=bin
+BIN=$(BINDIR)/main
 SUBMITNAME=project5.zip
 
 all:$(BIN)
@@ -16,7 +17,7 @@ obj/%.o:src/%.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	$(RM) -r bin/* obj/*
+	$(RM) -r $(BINDIR)/* $(OBJ)/*
 
 check:
 	@echo $(SRCS)
