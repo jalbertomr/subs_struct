@@ -1,7 +1,13 @@
 # Makefile, project structured with subdirectories
 
- A Makefile for prrojects with subdirectories src, obj, bin.
- has messages debug traces in order to figure how it works.
+### References:
+https://www.gnu.org/savannah-checkouts/gnu/make/manual/html_node/Automatic-Variables.html
+https://www.gnu.org/software/make/manual/make.html#SEC_Contents
+[Jacob Sorber, youtube channel](https://www.youtube.com/watch?v=CRlqU9XzVr4) 
+
+---
+ A Makefile for projects with subdirectories src, obj, bin.
+ It has debug trace messages in order to figure how it works.
 
  make check
    shows the result of wildcard and patsubst function in order to validate and understand.
@@ -17,6 +23,7 @@ obj/allocator.o obj/memtest.o
 
 # Example of the struct of directories
 
+```
 .
 ├── bin
 │   └── main
@@ -29,6 +36,7 @@ obj/allocator.o obj/memtest.o
 └── src
     ├── allocator.c
     └── memtest.c
+```
 
 # USE
 
