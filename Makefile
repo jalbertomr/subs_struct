@@ -6,19 +6,34 @@ SRCS=$(wildcard $(SRC)/*c)
 OBJS=$(patsubst $(SRC)/%.c, $(OBJ)/%.o, $(SRCS))
 BINDIR=bin
 BIN=$(BINDIR)/main
-SUBMITNAME=project5.zip
+SUBMITNAME=project.zip
 
 all:$(BIN)
+	@echo "rule " $@
+	ls -l $(BIN)
 
 $(BIN): $(OBJS)
+	@echo "rule " $@
 	$(CC) $(CFLAGS) $(OBJS) -o $@
 
 obj/%.o:src/%.c
+	@echo "rule " $@
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	$(RM) -r $(BINDIR)/* $(OBJ)/*
+	@echo "rule " $@
+	$(RM) -r $(BINDIR)/* $(OBJ)/* *.zip
+
+release: CFLAGS=-Wall -O2 -DNDEBUG
+release: clean all
+	@echo "rule " $@
+	@echo "Setting CFLAGS="$(CFLAGS)
 
 check:
+	@echo "rule " $@
 	@echo $(SRCS)
 	@echo $(OBJS)
+
+submit:
+	$(RM) $(SUBMITNAME)
+	zip $(SUBMITNAME) $(BIN)
